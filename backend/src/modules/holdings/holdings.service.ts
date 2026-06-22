@@ -66,8 +66,9 @@ export class HoldingsService {
   applyTransaction(holdingId: number, quantity: number, price: number, type: 'BUY' | 'SELL' | 'DIVIDEND', user: CurrentUser) {
     const holding = this.findOwned(holdingId, user);
     if (type === 'BUY') {
-      const newQuantity = holding.quantity + quantity;
-      holding.avgCost = ((holding.avgCost * newQuantity) + (price * quantity)) / newQuantity;
+      const oldQuantity = holding.quantity;
+      const newQuantity = oldQuantity + quantity;
+      holding.avgCost = (holding.avgCost * oldQuantity + price * quantity) / newQuantity;
       holding.quantity = newQuantity;
     }
     if (type === 'SELL') {

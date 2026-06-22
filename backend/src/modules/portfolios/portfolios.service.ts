@@ -24,6 +24,7 @@ export class PortfoliosService {
   private nextId = 2;
 
   list(user: CurrentUser) {
+    if (user.role === UserRole.ADMIN) return this.portfolios;
     return this.portfolios.filter((item) => item.userId === user.id);
   }
 

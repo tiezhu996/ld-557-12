@@ -30,6 +30,6 @@ export class TransactionsController {
     @Query('pageSize') pageSize: string,
     @CurrentUserDecorator() user: CurrentUser,
   ) {
-    return this.transactionsService.listByPortfolio(portfolioId, user, Number(pageSize), Number(page));
+    return this.transactionsService.listByPortfolio(portfolioId, user, Number(page), Number(pageSize));
   }
 }

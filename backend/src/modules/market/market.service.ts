@@ -49,7 +49,7 @@ export class MarketService {
   }
 
   trending() {
-    return this.quotes.slice().sort((a, b) => b.change - a.change);
+    return this.quotes.slice().sort((a, b) => b.volume - a.volume);
   }
 
   currentPrice(symbol: string) {
